@@ -1,6 +1,6 @@
 # Link115 / 115ED Docker 部署教程
 
-按步骤部署 115 客户中心，用于 CloudDrive2 生成 STRM、Emby 播放接管、115 直链 302 播放、Webhook 和通知。
+按步骤部署115ED，用于CloudDrive2 生成 STRM、Emby 播放接管、115 直链 302 播放、Webhook 和通知。
 
 ## 1. 准备
 
