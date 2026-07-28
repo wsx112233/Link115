@@ -1,8 +1,7 @@
 # 115ED · 客户中心部署说明
 
-**给谁看**：自己用 NAS / VPS 部署 115ED 的用户  
-**仓库**：https://github.com/wsx112233/Link115  
-**镜像**：`tyer199/115ed`（Docker Hub 公开）
+**用户**：用 NAS / VPS 部署 115ED
+**镜像**：`tyer199/115ed`
 
 ---
 
@@ -13,9 +12,7 @@
 1. 用 **CloudDrive2** 扫 115 云盘目录  
 2. 在本地生成 **STRM** 小文件  
 3. Emby 扫这些 STRM 播放  
-4. 有授权码 + 115 Cookie 时，尽量 **302 直链**（少走代理）
-
-**你不用装**：授权中心、MySQL、Redis（那是开发者侧）。
+4.  **302 直链**定向播放
 
 ---
 
@@ -27,7 +24,6 @@
 | Docker | 已装 Docker + `docker compose` |
 | CloudDrive2 | 已登录 115，并有 **API Token**（至少能列目录） |
 | Emby | 能访问；媒体库**只挂 STRM 目录** |
-| 授权码 | 开发者发给你（没有也能进后台，但 302 用不了） |
 | 115 Cookie | 浏览器登录 115 后复制，**只给 302 用** |
 
 建议目录（可改，但要三处一致：compose 挂载、后台本地路径、Emby 挂载）：
@@ -211,9 +207,9 @@ docker compose restart
 docker compose stop
 docker compose start
 
-# 换版本升级（把版本号改成开发者公布的）
-IMAGE_115ED=tyer199/115ed:1.5.1 docker compose pull
-IMAGE_115ED=tyer199/115ed:1.5.1 docker compose up -d
+# 版本升级（版本号改成公布的镜像版本号）
+IMAGE_115ED=tyer199/115ed:1.0.1 docker compose pull
+IMAGE_115ED=tyer199/115ed:1.0.1 docker compose up -d
 docker image prune -f
 ```
 
@@ -235,9 +231,8 @@ IMAGE_115ED=加载后的标签 docker compose up -d
 3. 求助只用面板里的**脱敏导出 / 脱敏日志**。  
 4. 映射源路径用 **`/115open/...`**，不是本机挂载路径。  
 5. STRM 播放地址填**局域网 IP 或域名**，别填本机回环。  
-6. 默认进程可用 root（方便写挂载）；也可按开发者说明降权到 10001。  
-7. 客户**不要**自建授权中心，也不要向别人要授权中心密钥。  
-8. 重建容器后，只要 `config.json` 还在挂载里，授权码会保留；若以前被清空过，在面板里再保存一次即可。
+6. 默认进程可用 root（方便写挂载）；也可按开发者说明降权到 10001。   
+7. 重建容器后，只要 `config.json` 还在挂载里，授权码会保留；若以前被清空过，在面板里再保存一次即可。
 
 ---
 
@@ -285,4 +280,4 @@ IMAGE_115ED=加载后的标签 docker compose up -d
 | 管理界面 | `http://IP:6090/ui` |
 | 健康检查 | `http://IP:6090/healthz` |
 
-版本号以开发者公布为准；生产请**固定版本标签**，少用 `:latest`。
+版本号以开镜像公布为准；生产请**固定版本标签**，少用 `:latest`。
