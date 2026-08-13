@@ -105,7 +105,7 @@ chmod 600 /opt/115ed/config.json
 cat > /opt/115ed/docker-compose.yml <<'EOF'
 services:
   115ed:
-    image: ${IMAGE_115ED:-tyer199/115ed:1.5.1}
+    image: ${IMAGE_115ED:-tyer199/115ed:1.0.2}
     container_name: 115ed
     restart: unless-stopped
     network_mode: host
@@ -138,7 +138,7 @@ EOF
 
 ```bash
 cd /opt/115ed
-IMAGE_115ED=tyer199/115ed:1.5.1 docker compose up -d
+IMAGE_115ED=tyer199/115ed:1.0.2 docker compose up -d
 
 docker compose ps
 curl -sS http://127.0.0.1:6090/healthz
@@ -208,8 +208,8 @@ docker compose stop
 docker compose start
 
 # 版本升级（版本号改成公布的镜像版本号）
-IMAGE_115ED=tyer199/115ed:1.0.1 docker compose pull
-IMAGE_115ED=tyer199/115ed:1.0.1 docker compose up -d
+IMAGE_115ED=tyer199/115ed:1.0.2 docker compose pull
+IMAGE_115ED=tyer199/115ed:1.0.2 docker compose up -d
 docker image prune -f
 ```
 
